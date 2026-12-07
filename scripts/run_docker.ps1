@@ -6,7 +6,7 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\run_docker.ps1 -Logs          # journaux
 #
 # -Device choisit l'image construite (la version gpu embarque les bibliotheques CUDA), donne
-# le GPU au worker, et fixe le modele par defaut (cpu : whisper-small.en ; gpu : whisper-medium.en).
+# le GPU au worker, et fixe le modele par defaut (cpu : whisper-small ; gpu : whisper-medium).
 # Les donnees (base, fichiers, modeles) sont conservees d'un lancement a l'autre.
 # (Fichier sans accents : Windows PowerShell 5.1 le lit en ANSI.)
 param(

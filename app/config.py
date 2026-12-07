@@ -5,16 +5,18 @@ from typing import Literal
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-# What changes with the device. A GPU affords the bigger model and bigger
-# batches; on CPU the small model is the one that stays faster than real time
-# with 10 simultaneous users (measures in docs/ARCHITECTURE.md).
+# What changes with the device. The model is chosen here, not by the user: one
+# multilingual Whisper per device (the language is detected, so French or English
+# audio needs no choice). A GPU affords the bigger model and bigger batches; on CPU
+# the small model is the one that keeps up with 10 simultaneous users (measures in
+# docs/ARCHITECTURE.md).
 # Burned-in subtitles are encoded on the CPU either way. On CPU, superfast leaves
 # the cores to the transcription (the 10-user target is missed with veryfast);
 # on GPU the cores are free, and medium at CRF 26 halves the file size.
 DEVICE_DEFAULTS = {
-    "cpu": {"default_model": "whisper-small.en", "batch_size": 8,
+    "cpu": {"default_model": "whisper-small", "batch_size": 8,
             "burn_preset": "superfast", "burn_crf": 23},
-    "gpu": {"default_model": "whisper-medium.en", "batch_size": 16,
+    "gpu": {"default_model": "whisper-medium", "batch_size": 16,
             "burn_preset": "medium", "burn_crf": 26},
 }
 
@@ -42,10 +44,12 @@ class Settings(BaseSettings):
     # deleted after this many days (0 = never).
     retention_days: float = 7.0
 
-    # Comma-separated names from the transcriber registry, exposed to users.
-    enabled_models: str = "whisper-medium.en,whisper-small.en,whisper-medium,whisper-small"
-    # Empty = chosen from the device, see DEVICE_DEFAULTS.
+    # The model used for every job. Empty = chosen from the device, see DEVICE_DEFAULTS.
     default_model: str = ""
+    # Other names from the transcriber registry that API clients may request with
+    # "model" (benchmarks, a data scientist trying a new model). Empty = only the
+    # default model. The web page never offers a choice.
+    enabled_models: str = ""
     # Comma-separated names from the translator registry.
     enabled_translators: str = "opus-mt-en-fr,opus-mt-en-es,opus-mt-en-ru,opus-mt-en-ar,opus-mt-en-zh"
     translation_models_dir: Path = Path("./models")
@@ -145,7 +149,8 @@ class Settings(BaseSettings):
 
     @property
     def model_names(self) -> list[str]:
-        return _split(self.enabled_models)
+        extra = [name for name in _split(self.enabled_models) if name != self.effective_default_model]
+        return [self.effective_default_model, *extra]
 
     @property
     def translator_names(self) -> list[str]:

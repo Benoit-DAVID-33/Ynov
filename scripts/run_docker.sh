@@ -7,7 +7,7 @@
 #   scripts/run_docker.sh logs
 #
 # cpu / gpu choisit l'image construite (la version gpu embarque les bibliothèques CUDA), donne
-# le GPU au worker et fixe le modèle par défaut (cpu : whisper-small.en ; gpu : whisper-medium.en).
+# le GPU au worker et fixe le modèle par défaut (cpu : whisper-small ; gpu : whisper-medium).
 set -eu
 cd "$(dirname "$0")/.."
 
