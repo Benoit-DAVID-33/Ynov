@@ -349,10 +349,28 @@ Transcription seule sur le poste de développement (CPU, 8 threads) :
 L'audio français de test est une voix de synthèse, donc plus facile qu'un enregistrement réel :
 il valide la détection de langue et la chaîne complète, pas la qualité sur de vraies réunions.
 
-À 10 utilisateurs simultanés, `whisper-small` est à la limite sur CPU : 148,4 s pour 148,9 s
-de média en sous-titres seuls, et 166,7 s (objectif manqué) en vidéo incrustée. C'est pourquoi
-le modèle par défaut reste `whisper-small.en` ; le multilingue se choisit dans l'interface, et
-un GPU sur le serveur cible lèverait ce compromis.
+**Choix du modèle : automatique, un modèle multilingue par matériel.** L'utilisateur ne choisit
+plus de modèle : `whisper-small` sur CPU, `whisper-medium` sur GPU. Un menu de modèles obligeait
+l'utilisateur à savoir qu'un modèle `.en` ne transcrit pas le français ; un modèle multilingue
+détecte la langue et marche dans tous les cas. Les autres modèles restent enregistrés pour les
+data scientists et les benchmarks (`ENABLED_MODELS`, champ `model` de l'API).
+
+Coût mesuré sous Docker (CPU, 10 utilisateurs simultanés, échantillon de 148,9 s, une pile
+neuve par modèle, seul le modèle testé chargé) :
+
+| Modèle | Sous-titres seuls | Vidéo incrustée | Exigence |
+|---|---|---|---|
+| `whisper-small.en` (anglais seul) | 98,8 s (× 0,66) | 111,0 s (× 0,75) | tenue |
+| `whisper-small` (multilingue, défaut CPU) | 131,1 s (× 0,88) | 143,6 s (× 0,96) | tenue, marge faible |
+
+Le multilingue coûte environ 30 % de plus à pleine charge et l'exigence reste tenue, mais avec
+seulement 5 s de marge en vidéo incrustée. Sur CPU, c'est la limite haute : au-delà de 10
+utilisateurs, ou avec la traduction activée pour tous, elle ne tiendrait plus. Le GPU, cible
+finale, lève ce compromis.
+
+Une première série, faite avec les deux modèles chargés dans le même worker, a donné des temps
+bien plus mauvais (`whisper-small.en` à 222,5 s) : deux modèles se disputent alors les cœurs du
+processeur. C'est une raison de plus pour ne pas laisser chaque utilisateur choisir son modèle.
 
 ### Incrustation des sous-titres : options mesurées
 
@@ -423,7 +441,8 @@ d'administration affiche ensuite le rapport calcul / durée en continu sur l'usa
 Pour rejouer la mesure :
 `python scripts/benchmark.py input.mp4 --users 10 --output-type video_embedded`.
 
-Leviers si la charge augmente : `whisper-small.en` par défaut, augmenter `BATCH_SIZE`,
+Leviers si la charge augmente : `DEFAULT_MODEL=whisper-small.en` si l'audio est toujours en
+anglais (environ 30 % plus rapide), augmenter `BATCH_SIZE`,
 ajouter des vCPU pour l'incrustation, ou lancer un second worker sur une autre machine ou un
 second GPU (`docker compose up -d --scale worker=2`).
 

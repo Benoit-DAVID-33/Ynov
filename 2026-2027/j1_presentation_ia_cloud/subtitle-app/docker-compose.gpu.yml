@@ -5,7 +5,7 @@
 # Desktop on Windows: WSL 2 backend + NVIDIA driver).
 services:
   triton:
-    image: subtitle-triton:25.06
+    image: ${IMAGE_REGISTRY:-}subtitle-triton:25.06
     build:
       context: .
       dockerfile: triton/Dockerfile
@@ -17,7 +17,7 @@ services:
       - --model-repository=/models
       - --model-control-mode=explicit
       - --load-model=translator
-      - --load-model=${TRITON_PRELOAD_MODEL:-whisper_medium_en}
+      - --load-model=${TRITON_PRELOAD_MODEL:-whisper_medium}
       - --log-info=true
     # The Python backend passes tensors through shared memory: a 2-hour audio file is
     # ~230 MB (Docker's default /dev/shm is 64 MB).

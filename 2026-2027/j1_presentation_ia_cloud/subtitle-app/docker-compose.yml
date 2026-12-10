@@ -7,8 +7,11 @@
 
 name: subtitle-app
 
+# Images: built locally by default. IMAGE_REGISTRY=ghcr.io/<owner>/ uses the images that
+# the CD workflow publishes instead (docker compose pull, then up -d --no-build).
+
 x-app: &app
-  image: subtitle-app:${DEVICE:-cpu}
+  image: ${IMAGE_REGISTRY:-}subtitle-app:${DEVICE:-cpu}
   build:
     context: .
     args:
@@ -22,7 +25,8 @@ x-app-env: &app-env
   DATABASE_URL: postgresql+psycopg://subtitle:${POSTGRES_PASSWORD:-subtitle}@db:5432/subtitle
   # cpu or gpu: also selects the default model and batch size (see .env.example).
   DEVICE: ${DEVICE:-cpu}
-  ENABLED_MODELS: ${ENABLED_MODELS:-whisper-medium.en,whisper-small.en,whisper-medium,whisper-small}
+  # Empty = the model of the device only (cpu: whisper-small, gpu: whisper-medium).
+  ENABLED_MODELS: ${ENABLED_MODELS:-}
   DEFAULT_MODEL: ${DEFAULT_MODEL:-}
   ENABLED_TRANSLATORS: ${ENABLED_TRANSLATORS:-opus-mt-en-fr,opus-mt-en-es,opus-mt-en-ru,opus-mt-en-ar,opus-mt-en-zh}
   MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-2048}
@@ -49,7 +53,7 @@ x-app-env: &app-env
 
 services:
   db:
-    image: subtitle-db:16
+    image: ${IMAGE_REGISTRY:-}subtitle-db:16
     build: ./db
     restart: unless-stopped
     environment:
@@ -133,7 +137,7 @@ services:
   # demo-password) is built into the image (keycloak/) and imported at the first start.
   # Administration: KEYCLOAK_URL/admin, account admin / KEYCLOAK_ADMIN_PASSWORD.
   keycloak:
-    image: subtitle-keycloak:26.0.7
+    image: ${IMAGE_REGISTRY:-}subtitle-keycloak:26.0.7
     build: ./keycloak
     restart: unless-stopped
     command:
@@ -159,7 +163,7 @@ services:
   #   Grafana     http://localhost:3001  (admin / GRAFANA_ADMIN_PASSWORD)
   #   Prometheus  http://localhost:9090  (this machine only)
   prometheus:
-    image: subtitle-prometheus:3.5.0
+    image: ${IMAGE_REGISTRY:-}subtitle-prometheus:3.5.0
     build: ./observability/prometheus
     restart: unless-stopped
     command:
@@ -171,7 +175,7 @@ services:
       - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
 
   grafana:
-    image: subtitle-grafana:12.1.1
+    image: ${IMAGE_REGISTRY:-}subtitle-grafana:12.1.1
     build: ./observability/grafana
     restart: unless-stopped
     environment:

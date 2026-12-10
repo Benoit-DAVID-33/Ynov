@@ -10,7 +10,6 @@ from app.transcription.fake import FakeTranscriber
 from app.translation import translate_segments
 from app.translation.opus_mt import OpusMT
 
-
 # --- progress ---------------------------------------------------------------
 
 def test_progress_is_reported_per_stage_and_never_goes_back(client, submit, settings):
