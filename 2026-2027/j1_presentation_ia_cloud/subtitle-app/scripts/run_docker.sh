@@ -14,9 +14,14 @@ cd "$(dirname "$0")/.."
 command -v docker >/dev/null 2>&1 || { echo "Docker introuvable : installez Docker Engine et le plugin Compose." >&2; exit 1; }
 docker info >/dev/null 2>&1 || { echo "Docker ne répond pas : démarrez le service Docker." >&2; exit 1; }
 
+# Arrêt et journaux : les deux fichiers, pour inclure Triton (version GPU). Sans effet en
+# version CPU, où le service triton n'a pas de conteneur.
+ALL_FILES="-f docker-compose.yml -f docker-compose.gpu.yml"
+
+# shellcheck disable=SC2086
 case "${1:-cpu}" in
-  stop) exec docker compose stop ;;
-  logs) exec docker compose logs -f --tail 100 ;;
+  stop) exec docker compose $ALL_FILES stop ;;
+  logs) exec docker compose $ALL_FILES logs -f --tail 100 ;;
   cpu)  DEVICE=cpu; FILES="-f docker-compose.yml" ;;
   gpu)  DEVICE=gpu; FILES="-f docker-compose.yml -f docker-compose.gpu.yml" ;;
   *)    echo "Usage : $0 cpu|gpu|stop|logs" >&2; exit 2 ;;

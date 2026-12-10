@@ -296,18 +296,28 @@ d'administration, derrière un reverse proxy HTTPS.
 ### Arrêter
 
 ```bash
-docker compose stop
+powershell -ExecutionPolicy Bypass -File scripts\run_docker.ps1 -Stop
 ```
 
-(ou `scripts\run_docker.ps1 -Stop`). Les fichiers, résultats, journaux et statistiques sont
-conservés (volumes `db`, `data`, `models`). `docker compose down -v` supprime aussi ces données.
+Sous Linux ou macOS : `scripts/run_docker.sh stop`. Le script arrête tous les services, y
+compris le serveur d'inférence Triton de la version GPU. À la main, nommer les deux fichiers,
+sinon Triton reste allumé et garde la mémoire du GPU :
+`docker compose -f docker-compose.yml -f docker-compose.gpu.yml stop` (valable aussi en
+version CPU).
+
+Les fichiers, résultats, journaux et statistiques sont conservés (volumes `db`, `data`,
+`models`). `docker compose -f docker-compose.yml -f docker-compose.gpu.yml down -v` supprime
+aussi ces données.
 
 ### Relancer après un arrêt ou un crash
 
 Relancer la commande de démarrage (même `-Device`).
 
 - Les conteneurs redémarrent seuls après un crash ou un redémarrage de la machine
-  (`restart: unless-stopped`).
+  (`restart: unless-stopped`), sauf s'ils ont été arrêtés volontairement. Sous Windows et
+  macOS, il faut pour cela que Docker Desktop démarre avec la session (Settings > General >
+  « Start Docker Desktop when you sign in ») ; sous Linux, que le service Docker soit activé
+  au démarrage (`sudo systemctl enable docker`).
 - Les traitements en attente sont conservés en base et repris.
 - Un traitement interrompu en cours de route est détecté (absence de signal de vie pendant
   60 s) et remis en file automatiquement ; après 3 interruptions il est marqué en échec.
