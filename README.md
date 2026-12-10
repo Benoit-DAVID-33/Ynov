@@ -601,7 +601,10 @@ résultat arrive en moins de temps que la durée du média (attente dans la file
 
 ```
 app/
-  api.py            application utilisateur : API HTTP + interface web
+  api.py            application utilisateur : assemblage, routes générales, interface web
+  auth_api.py       inscription, connexion, déconnexion (routes)
+  upload_api.py     dépôt des fichiers, en une fois ou par morceaux, suppression (routes)
+  job_api.py        traitements : lancement, suivi, correction, résultats (routes)
   account_api.py    « Mon compte » et connexion unique (routes)
   accounts.py       comptes vus par leur titulaire et par l'administrateur
   sso.py            client OpenID Connect (Keycloak)

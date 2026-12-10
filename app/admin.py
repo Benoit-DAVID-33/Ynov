@@ -22,10 +22,11 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app import accounts, auth, metrics
-from app.api import WEB_DIR, job_fields, revalidate_web_pages
+from app.api import WEB_DIR, revalidate_web_pages
 from app.config import Settings, get_settings
 from app.db import init_db, session_scope
 from app.domain import JobStatus
+from app.job_api import job_fields
 from app.logs import setup_logging
 from app.models import Job, Upload, User, Worker, utcnow
 from app.stats import metrics as activity_metrics
