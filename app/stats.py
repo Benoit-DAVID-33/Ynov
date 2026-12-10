@@ -59,7 +59,7 @@ def _day_series(rows, start: date, days: int, fields: tuple[str, ...]) -> list[d
     for offset in range(days):
         day = start + timedelta(days=offset)
         values = found.get(day, (0,) * len(fields))
-        series.append({"day": day.isoformat(), **{f: v or 0 for f, v in zip(fields, values)}})
+        series.append({"day": day.isoformat(), **{f: v or 0 for f, v in zip(fields, values, strict=True)}})
     return series
 
 
@@ -153,6 +153,7 @@ def metrics(session: Session, days: int = 30) -> dict:
                 _day_series(jobs_rows, start, days, ("jobs", "done", "failed", "media_s", "compute_s")),
                 _day_series(users_rows, start, days, ("new_users",)),
                 _day_series(active_rows, start, days, ("active_users",)),
+                strict=True,
             )
         ],
         "users": {

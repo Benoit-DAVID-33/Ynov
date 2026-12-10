@@ -597,6 +597,55 @@ docker compose run --rm --no-deps -v ./tests:/srv/tests:ro -e HOME=/tmp -e TEST_
 Le modèle factice peut aussi servir à une
 démonstration instantanée : `scripts\run_local.ps1 -Models fake -DefaultModel fake`.
 
+## Intégration et livraison continues (GitHub Actions)
+
+Deux workflows, dans [.github/workflows](.github/workflows) :
+
+| Workflow | Quand | Ce qu'il fait |
+|---|---|---|
+| **CI** (`ci.yml`) | chaque pull request et chaque push sur `main` | style du code (ruff), les tests sur un vrai PostgreSQL, construction de l'image Docker CPU |
+| **CD** (`cd.yml`) | chaque push sur `main` et chaque tag `vX.Y.Z` | relance la CI, puis construit et publie les 7 images de la pile dans le registre GitHub (`ghcr.io`, privé comme le dépôt) |
+
+Une pull request ne devrait être fusionnée que si la CI est verte. Pour l'imposer, activer une
+règle de protection de la branche `main` (Settings → Branches) exigeant les trois contrôles de
+la CI.
+
+**Images publiées** : `ghcr.io/<propriétaire>/subtitle-app:cpu`, `subtitle-app:gpu`,
+`subtitle-triton:25.06`, `subtitle-db:16`, `subtitle-keycloak:26.0.7`,
+`subtitle-prometheus:3.5.0` et `subtitle-grafana:12.1.1`. Ces étiquettes suivent toujours la
+dernière version de `main` ; chaque image porte aussi une étiquette `<étiquette>-<commit>` (par
+exemple `cpu-7cd6ae5`) pour déployer ou revenir à une version précise, et `<étiquette>-vX.Y.Z`
+pour une version publiée.
+
+**Déployer depuis le registre**, sans rien construire sur le serveur :
+
+```bash
+echo JETON | docker login ghcr.io -u UTILISATEUR --password-stdin
+```
+
+```bash
+IMAGE_REGISTRY=ghcr.io/yanisgilliard/ docker compose pull
+```
+
+```bash
+IMAGE_REGISTRY=ghcr.io/yanisgilliard/ docker compose up -d --no-build
+```
+
+`JETON` est un jeton GitHub avec le droit `read:packages`. Pour la version GPU, ajouter
+`DEVICE=gpu` et `-f docker-compose.yml -f docker-compose.gpu.yml`, comme pour un lancement
+normal. La mise en production elle-même (connexion au serveur et ces commandes) n'est pas
+automatisée : il n'y a pas encore de serveur cible.
+
+**Limites** : les machines de GitHub n'ont pas de GPU. Les images GPU y sont construites et
+publiées, mais jamais exécutées ; la vérification sur GPU reste manuelle. Les tests sur GPU
+pourraient tourner sur une machine de l'équipe déclarée comme runner auto-hébergé.
+
+Lancer les mêmes contrôles que la CI avant de pousser :
+
+```bash
+.venv\Scripts\python -m ruff check .
+```
+
 ## Vérifier les performances
 
 ```bash

@@ -167,7 +167,9 @@ def report(results: dict, data: dict, count: int) -> str:
     cells = []
     for system in systems:
         t = totals[system]
-        mean = (lambda xs: sum(xs) / len(xs) if xs else float("nan"))
+        def mean(xs):
+            return sum(xs) / len(xs) if xs else float("nan")
+
         cells += [f"**{mean(t['chrf++']):.1f}**", f"**{mean(t['spbleu']):.1f}**",
                   f"**{mean(t['seconds']):.2f}**"]
     lines.append("| **Moyenne** | " + " | ".join(cells) + " |")

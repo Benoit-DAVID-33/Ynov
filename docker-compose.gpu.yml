@@ -5,7 +5,7 @@
 # Desktop on Windows: WSL 2 backend + NVIDIA driver).
 services:
   triton:
-    image: subtitle-triton:25.06
+    image: ${IMAGE_REGISTRY:-}subtitle-triton:25.06
     build:
       context: .
       dockerfile: triton/Dockerfile

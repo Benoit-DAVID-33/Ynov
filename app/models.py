@@ -1,14 +1,20 @@
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import (
-    JSON, BigInteger, CheckConstraint, ForeignKey, Index, String, Text, UniqueConstraint,
+    JSON,
+    BigInteger,
+    CheckConstraint,
+    ForeignKey,
+    Index,
+    String,
+    Text,
+    UniqueConstraint,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
 from app.domain import JobStatus
-
 
 # Python None is stored as SQL NULL (not as the JSON value null), so that
 # "IS NULL" filters mean what they say on every database.
@@ -17,7 +23,7 @@ _Json = JSON(none_as_null=True)
 
 def utcnow() -> datetime:
     # Naive UTC: every timestamp of the schema is stored without timezone.
-    return datetime.now(timezone.utc).replace(tzinfo=None)
+    return datetime.now(UTC).replace(tzinfo=None)
 
 
 def new_id() -> str:
