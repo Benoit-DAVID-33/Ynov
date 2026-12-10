@@ -49,7 +49,10 @@ def test_failed_jobs_are_counted(submit, run_worker, monkeypatch):
     assert _value("subtitle_jobs_total", **failed) == before + 1
 
 
-def test_database_gauges_are_read_at_scrape_time(client, submit, settings):
+def test_database_gauges_are_read_at_scrape_time(client, submit, settings, monkeypatch):
+    # A worker counts as up for 3 heartbeat intervals. The suite shortens the interval to
+    # 0.05 s, a window a slower machine (the CI) can miss between the insert and the scrape.
+    monkeypatch.setattr(settings, "heartbeat_interval_s", 10.0)
     metrics.register_database_collector(settings)
     submit("a.mp4")
     submit("b.mp4")

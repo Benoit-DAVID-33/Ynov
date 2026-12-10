@@ -4,7 +4,6 @@ from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-
 # What changes with the device. The model is chosen here, not by the user: one
 # multilingual Whisper per device (the language is detected, so French or English
 # audio needs no choice). A GPU affords the bigger model and bigger batches; on CPU

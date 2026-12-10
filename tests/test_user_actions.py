@@ -1,12 +1,11 @@
 from pathlib import Path
 
-from app import jobs, media, retention, worker
+from app import media, retention, worker
 from app.db import session_scope
 from app.domain import Segment, Transcription
 from app.models import Job, Upload
 from app.subtitles import layout, to_srt
 from app.transcription.fake import FakeTranscriber
-
 
 # --- subtitle layout --------------------------------------------------------
 
@@ -32,7 +31,7 @@ def test_subtitle_too_long_for_two_lines_is_split_in_time():
     assert " ".join(cue.replace("\n", " ") for _, _, cue in cues) == words
     # Contiguous, covering exactly the original time span.
     assert cues[0][0] == 10 and cues[-1][1] == 20
-    assert all(a[1] == b[0] for a, b in zip(cues, cues[1:]))
+    assert all(a[1] == b[0] for a, b in zip(cues, cues[1:], strict=False))
 
 
 def test_narrower_lines_for_large_burned_in_text(client, submit, run_worker, settings):

@@ -17,7 +17,7 @@ from contextlib import contextmanager
 from datetime import timedelta
 
 from prometheus_client import Counter, Histogram, start_http_server
-from prometheus_client.core import GaugeMetricFamily, REGISTRY
+from prometheus_client.core import REGISTRY, GaugeMetricFamily
 from prometheus_client.registry import Collector
 
 from app.config import Settings
