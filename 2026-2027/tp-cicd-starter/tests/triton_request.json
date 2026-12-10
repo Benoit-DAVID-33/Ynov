@@ -1,0 +1,1 @@
+{"inputs": [{"name": "input", "datatype": "FP32", "shape": [1, 4], "data": [8, 89.9, 3, 0]}], "outputs": [{"name": "probabilities"}]}
