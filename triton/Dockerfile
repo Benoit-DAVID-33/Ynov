@@ -110,4 +110,4 @@ ENTRYPOINT ["/opt/nvidia/nvidia_entrypoint.sh"]
 # Explicit model control: only the models listed with --load-model start with the
 # server; the others are loaded on demand by the worker (see docker-compose.gpu.yml).
 CMD ["tritonserver", "--model-repository=/models", "--model-control-mode=explicit", \
-     "--load-model=translator", "--load-model=whisper_medium_en"]
+     "--load-model=translator", "--load-model=whisper_medium"]

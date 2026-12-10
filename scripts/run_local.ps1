@@ -7,7 +7,7 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\run_local.ps1 -Device gpu    # GPU NVIDIA
 #
 # -Device choisit ou tournent les modeles ; le modele par defaut et la taille des lots suivent
-# (cpu : whisper-small.en ; gpu : whisper-medium.en). auto = gpu si nvidia-smi repond.
+# (cpu : whisper-small ; gpu : whisper-medium, multilingues). auto = gpu si nvidia-smi repond.
 # Le premier compte administrateur est cree au premier lancement (-AdminUsername / -AdminPassword).
 # Arret : Ctrl+C. Relance : meme commande (les traitements en attente sont repris).
 # (Fichier sans accents : Windows PowerShell 5.1 le lit en ANSI.)
@@ -75,16 +75,8 @@ else {
     }
 }
 
-if (-not $Models) {
-    $Models = if ($Device -eq "gpu") {
-        "whisper-medium.en,whisper-medium,whisper-small.en,whisper-small"
-    } else {
-        "whisper-small.en,whisper-small,whisper-medium.en"
-    }
-}
-
 $env:DEVICE = $Device
-$env:ENABLED_MODELS = $Models
+$env:ENABLED_MODELS = $Models          # vide = le modele de -Device seulement
 $env:DEFAULT_MODEL = $DefaultModel   # vide = choisi selon -Device
 if ($DatabaseUrl) { $env:DATABASE_URL = $DatabaseUrl }
 $env:ADMIN_USERNAME = $AdminUsername

@@ -279,7 +279,6 @@ async function startJob() {
   const body = {
     upload_id: upload.id,
     output_type: output,
-    model: $("model").value,
     translate_to: $("language").value || null,
   };
   if (output === "video_embedded") {
@@ -506,10 +505,6 @@ async function init() {
     config = await api("/config");
   } catch (e) {
     return fail(`Service indisponible : ${e.message}`);
-  }
-  for (const name of config.models) {
-    const scope = name.endsWith(".en") ? "anglais uniquement" : "multilingue, langue détectée";
-    $("model").add(new Option(`${name} (${scope})`, name, false, name === config.default_model));
   }
   $("language").add(new Option("Langue d'origine", ""));
   for (const code of config.translation_targets) {

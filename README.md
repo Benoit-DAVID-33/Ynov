@@ -52,7 +52,7 @@ Dans les deux cas, **le matériel se choisit au lancement** et le reste s'adapte
 | | `cpu` | `gpu` (GPU NVIDIA) |
 |---|---|---|
 | Précision de calcul | 8 bits (int8) | demi-précision (float16) |
-| Modèle par défaut | `whisper-small.en` | `whisper-medium.en` |
+| Modèle Whisper (multilingue, choisi automatiquement) | `whisper-small` | `whisper-medium` |
 | Taille des lots | 8 | 16 |
 | Dépendances en plus | aucune | bibliothèques CUDA 12 (`requirements-gpu.txt`) |
 | Prérequis machine | aucun | pilote NVIDIA |
@@ -103,13 +103,11 @@ dans `.\data`. Seule la base PostgreSQL est à part (voir ci-dessus).
 Arrêt : `Ctrl+C`. Relance : même commande, les traitements en attente ou interrompus sont
 repris. Le script surveille les trois processus et relance celui qui s'arrête.
 
-Le modèle Whisper est téléchargé au premier lancement (≈ 500 Mo pour `whisper-small.en`,
-≈ 1,5 Go pour `whisper-medium.en`) puis conservé dans le cache Hugging Face du poste ; ensuite
-plus rien ne sort de la machine. Pour un audio qui n'est pas en anglais, choisir un modèle
-multilingue (`whisper-small`, `whisper-medium`) dans l'interface : un modèle `.en` appliqué à
-du français produit un texte inutilisable. `-DefaultModel whisper-small` en fait le choix par
-défaut, au prix d'environ 20 % de temps de calcul en plus sur CPU (voir
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
+L'utilisateur ne choisit pas de modèle : chaque matériel a son modèle Whisper multilingue,
+qui détecte la langue de l'audio (français, anglais, etc.). Il est téléchargé au premier
+lancement (≈ 500 Mo pour `whisper-small`, ≈ 1,5 Go pour `whisper-medium`) puis conservé dans le
+cache Hugging Face du poste ; ensuite plus rien ne sort de la machine. `-DefaultModel` impose un
+autre modèle (voir [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
 
 ### Avec Docker
 
@@ -492,14 +490,14 @@ Documentation interactive : <http://localhost:8000/docs>.
 {
   "upload_id": "…",
   "output_type": "video_embedded | video_subtitles | subtitles | text",
-  "model": "whisper-small.en",
   "translate_to": "fr",
   "subtitle_style": {"size": "small | medium | large", "color": "#FFFF00"}
 }
 ```
 
 Seuls `upload_id` et `output_type` sont obligatoires ; `subtitle_style` ne s'applique qu'à
-`video_embedded`.
+`video_embedded`. Le modèle est celui du matériel ; un client de l'API peut en demander un autre
+avec `"model"`, à condition qu'il figure dans `ENABLED_MODELS` (benchmarks, essais).
 
 **Authentification.** Tout est protégé par un compte, sauf `/api/health`, `/api/config`,
 `/api/queue` et les pages de connexion. Après `register` ou `login`, le serveur pose un cookie
@@ -546,7 +544,9 @@ Les modèles sont des greffons du paquet [app/transcription](app/transcription).
    ```
 
 2. L'importer dans [app/transcription/\_\_init\_\_.py](app/transcription/__init__.py).
-3. Ajouter `mon-modele` à `ENABLED_MODELS` : il apparaît dans l'interface.
+3. L'essayer en l'ajoutant à `ENABLED_MODELS` (il devient demandable par l'API avec
+   `"model": "mon-modele"`), puis en faire le modèle de tous les traitements avec
+   `DEFAULT_MODEL=mon-modele`, ou en changeant `DEVICE_DEFAULTS` dans `app/config.py`.
 
 Une autre taille de Whisper ne demande qu'une ligne dans
 [whisper.py](app/transcription/whisper.py).

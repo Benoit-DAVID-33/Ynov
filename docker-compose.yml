@@ -22,7 +22,8 @@ x-app-env: &app-env
   DATABASE_URL: postgresql+psycopg://subtitle:${POSTGRES_PASSWORD:-subtitle}@db:5432/subtitle
   # cpu or gpu: also selects the default model and batch size (see .env.example).
   DEVICE: ${DEVICE:-cpu}
-  ENABLED_MODELS: ${ENABLED_MODELS:-whisper-medium.en,whisper-small.en,whisper-medium,whisper-small}
+  # Empty = the model of the device only (cpu: whisper-small, gpu: whisper-medium).
+  ENABLED_MODELS: ${ENABLED_MODELS:-}
   DEFAULT_MODEL: ${DEFAULT_MODEL:-}
   ENABLED_TRANSLATORS: ${ENABLED_TRANSLATORS:-opus-mt-en-fr,opus-mt-en-es,opus-mt-en-ru,opus-mt-en-ar,opus-mt-en-zh}
   MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-2048}

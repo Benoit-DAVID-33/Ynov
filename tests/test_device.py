@@ -48,8 +48,8 @@ def test_precision_follows_the_device():
 
 def test_default_model_and_batch_follow_the_device():
     cpu, gpu = _settings(device="cpu"), _settings(device="gpu")
-    assert (cpu.effective_default_model, cpu.effective_batch_size) == ("whisper-small.en", 8)
-    assert (gpu.effective_default_model, gpu.effective_batch_size) == ("whisper-medium.en", 16)
+    assert (cpu.effective_default_model, cpu.effective_batch_size) == ("whisper-small", 8)
+    assert (gpu.effective_default_model, gpu.effective_batch_size) == ("whisper-medium", 16)
 
 
 def test_explicit_settings_win_over_the_device_defaults():
@@ -68,3 +68,10 @@ def test_burned_subtitles_encoding_follows_the_device():
 def test_unknown_device_is_rejected():
     with pytest.raises(ValueError):
         _settings(device="tpu")
+
+
+def test_only_the_device_model_is_offered_unless_more_are_enabled():
+    assert _settings(device="cpu").model_names == ["whisper-small"]
+    assert _settings(device="gpu").model_names == ["whisper-medium"]
+    extra = _settings(device="cpu", enabled_models="whisper-small.en, whisper-small")
+    assert extra.model_names == ["whisper-small", "whisper-small.en"]
