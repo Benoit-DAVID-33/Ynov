@@ -36,8 +36,11 @@ if (-not (Test-Command { docker info })) {
     throw "Docker ne repond pas : demarrez Docker Desktop puis relancez."
 }
 
-if ($Stop) { docker compose stop; exit $LASTEXITCODE }
-if ($Logs) { docker compose logs -f --tail 100; exit $LASTEXITCODE }
+# Arret et journaux : les deux fichiers, pour inclure Triton (version GPU). Sans effet en
+# version CPU, ou le service triton n'a pas de conteneur.
+$allFiles = @("-f", "docker-compose.yml", "-f", "docker-compose.gpu.yml")
+if ($Stop) { docker compose @allFiles stop; exit $LASTEXITCODE }
+if ($Logs) { docker compose @allFiles logs -f --tail 100; exit $LASTEXITCODE }
 
 if (-not (Test-Path ".env")) {
     Write-Warning "Pas de fichier .env : valeurs par defaut (mot de passe de base 'subtitle', mot de passe administrateur genere et affiche une fois par 'docker compose logs admin'). Pour un serveur, copiez .env.example en .env et renseignez les secrets."
