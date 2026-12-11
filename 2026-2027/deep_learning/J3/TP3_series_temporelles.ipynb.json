@@ -1,0 +1,465 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "c0223",
+   "metadata": {},
+   "source": [
+    "<img src=\"data:image/png;base64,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\" alt=\"Ynov Bordeaux Campus\" width=\"130\">\n",
+    "\n",
+    "# TP3 — Prévoir la consommation électrique française : baselines → SARIMAX → LSTM → CNN-1D\n",
+    "\n",
+    "> **Cours Deep Learning · Ynov Bordeaux · EIA Mastère 2** — TP3 (J3)\n",
+    "> 2h en séance (4h de contenu : parties D à G pour ceux qui finissent en avance) · Résultat attendu en fin de séance : tableau comparatif sur 3 plis du protocole du projet, MAE par jour, figure du 1er mai, conclusion argumentée\n",
+    "\n",
+    "**Comment travailler :** exécutez les cellules dans l'ordre. Les cellules marquées `# TODO` sont à compléter. Utilisez `assert` sur les formes dès que vous manipulez des tenseurs. Une cellule à compléter échoue tant que son `TODO` n'est pas fait : c'est normal. Le TP se termine en séance et le corrigé est distribué en fin de TP ; il n'y a rien à rendre."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0224",
+   "metadata": {},
+   "source": [
+    "## Données : le jeu de données du projet\n",
+    "\n",
+    "Ce TP travaille directement sur le fichier du projet, **la consommation électrique horaire de la France métropolitaine** (RTE éCO2mix, 2012-2024, 113 976 heures) avec la température de huit villes et le calendrier. Ce que vous construisez aujourd'hui (exploration, baselines, SARIMAX, premier LSTM, premier réseau convolutif 1D, tableau comparatif) est la **première brique de votre projet** : copiez ce notebook dans votre dépôt à la fin de la séance.\n",
+    "\n",
+    "**Organisation du TP** : les parties A, B et C sont le tronc commun (2 h en séance) ; les parties D à G, « pour ceux qui finissent en avance », ajoutent 2 h de contenu (analyse d'erreurs, douze plis, ablation, recherche d'hyperparamètres). Rien n'est à rendre.\n",
+    "\n",
+    "Le protocole d'évaluation est celui de la fiche projet : horizon 24 h, prévision faite à minuit, douze plis mensuels sur 2024 (sept premiers jours de chaque mois). Pour tenir en deux heures, le TP n'utilise que **trois des douze plis** (janvier, mai, août) ; le passage aux douze plis est une seule ligne à changer.\n",
+    "\n",
+    "Le fichier `conso_france_horaire.csv` doit être dans `data/` (sur Colab : `from google.colab import files; files.upload()` puis déplacer le fichier)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0225",
+   "metadata": {},
+   "source": [
+    "import numpy as np, pandas as pd, matplotlib.pyplot as plt, time, os, warnings; warnings.filterwarnings(\"ignore\")\n",
+    "CANDIDATS = [\"data/conso_france_horaire.csv\", \"conso_france_horaire.csv\", \"../projet/data/conso_france_horaire.csv\", \"../../projet/data/conso_france_horaire.csv\", \"../../../projet/data/conso_france_horaire.csv\"]   # dossier du TP, ou corriges/, ou copie locale\n",
+    "path = next((p for p in CANDIDATS if os.path.exists(p)), None)\n",
+    "assert path, \"conso_france_horaire.csv introuvable : copiez le fichier du projet dans data/\"\n",
+    "df = pd.read_csv(path)\n",
+    "df.index = pd.to_datetime(df[\"datetime\"], utc=True).dt.tz_convert(\"Europe/Paris\"); df = df.drop(columns=\"datetime\")\n",
+    "y = df[\"consommation_mw\"]\n",
+    "print(df.shape, \"|\", df.index.min().date(), \"->\", df.index.max().date(), \"| valeurs manquantes :\", int(df.isna().sum().sum()))\n",
+    "df.head(3)"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0226",
+   "metadata": {},
+   "source": [
+    "## Partie A — Exploration, stationnarité, baselines (30 min)\n",
+    "\n",
+    "### A1 — Les quatre figures qui valent une heure de modélisation (10 min)\n",
+    "Une semaine d'hiver, une semaine d'été, la consommation en fonction de la température, la moyenne par heure et jour de semaine. Puis la moyenne annuelle, pour repérer les deux ruptures de régime (2020, hiver 2022-2023)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0227",
+   "metadata": {},
+   "source": [
+    "# TODO : quatre sous-figures : une semaine d'hiver (y[\"2024-01-15\":\"2024-01-21\"]), une semaine d'été, nuage conso vs température, moyenne par (jour_semaine, heure) en image\n",
+    "# TODO : moyenne annuelle en barres ; moyenne, min, max de la série et date du record"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0228",
+   "metadata": {},
+   "source": [
+    "### A2 — Décomposition, stationnarité, ACF et PACF (8 min)\n",
+    "Sur quatre semaines de janvier 2024, pour lire la saisonnalité de 24 h et choisir la différenciation."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0229",
+   "metadata": {},
+   "source": [
+    "from statsmodels.tsa.seasonal import seasonal_decompose\n",
+    "from statsmodels.tsa.stattools import adfuller\n",
+    "from statsmodels.graphics.tsaplots import plot_acf, plot_pacf\n",
+    "y4 = y[\"2024-01-08\":\"2024-02-04\"]\n",
+    "# TODO : décomposition (period=24) ; test ADF sur y4 puis sur y4.diff(24) ; ACF et PACF de la série différenciée (lags=60). Que reste-t-il au retard 168 ?"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0230",
+   "metadata": {},
+   "source": [
+    "### A3 — Le protocole commun et les baselines (12 min)\n",
+    "Pour le pli du mois m, on entraîne sur tout ce qui précède le 1er du mois et on prévoit les sept premiers jours, **jour par jour, à minuit**, avec tout l'historique connu à ce moment-là. Toutes les méthodes, aujourd'hui et dans le projet, sont évaluées exactement ainsi, et une seule MAE (et MAPE) par méthode entre dans le tableau."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0231",
+   "metadata": {},
+   "source": [
+    "H = 24\n",
+    "MOIS_TP = [1, 5, 8]                      # trois plis pour le TP ; pour le projet : list(range(1, 13))\n",
+    "jour = df.index.strftime(\"%Y-%m-%d\").values\n",
+    "def plis(mois):\n",
+    "    # TODO : pour chaque mois m, positions du train (tout ce qui précède le 1er du mois) et liste des positions des 7 premiers jours, jour par jour\n",
+    "    return []\n",
+    "folds = plis(MOIS_TP)\n",
+    "def metrics(y_true, y_pred):\n",
+    "    return None   # TODO : MAE (MW), RMSE (MW), MAPE (%)\n",
+    "PREDS = {}\n",
+    "def evaluate_method(predict_fn, name):\n",
+    "    # TODO : predict_fn(tr, jours) renvoie 7 vecteurs de 24 valeurs ; concaténer les heures de tous les plis, stocker dans PREDS[name], renvoyer pd.Series(metrics(...), name=name)\n",
+    "    return None\n",
+    "# TODO : trois baselines : dernière valeur connue, même heure la veille, même heure la semaine précédente ; tableau `scores`"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0232",
+   "metadata": {},
+   "source": [
+    "## Partie B — SARIMA et SARIMAX (35 min)\n",
+    "Une estimation par pli sur les trois dernières semaines (une série de 13 ans ne s'estime pas en séance), puis, chaque jour, on **met à jour l'état** du modèle avec les 21 derniers jours (`res.apply`) sans ré-estimer les paramètres, et on prévoit 24 h. SARIMAX ajoute la température, supposée connue pour les 24 h à venir (prévision météo parfaite, comme dans le protocole)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0233",
+   "metadata": {},
+   "source": [
+    "from statsmodels.tsa.statespace.sarimax import SARIMAX\n",
+    "X = df[[\"temperature_c\"]].values.astype(float)\n",
+    "def sarimax_factory(order=(1, 0, 1), seasonal=(1, 1, 1, 24), exog=True, n_fit=24 * 21):\n",
+    "    def predict(tr, jours):\n",
+    "        # TODO : estimer SARIMAX sur les n_fit dernières heures du train (exog = température si exog)\n",
+    "        # TODO : pour chaque journée te : res.apply(y des n_fit heures précédentes, exog) puis get_forecast(len(te), exog=température de te).predicted_mean\n",
+    "        return []\n",
+    "    return predict\n",
+    "# TODO : ajouter SARIMA (exog=False) et SARIMAX au tableau `scores`\n",
+    "# Optionnel : pmdarima.auto_arima(y.values[fit_idx], seasonal=True, m=24) pour choisir l'ordre par AIC"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0234",
+   "metadata": {},
+   "source": [
+    "### Diagnostic des résidus et prévision avec intervalle\n",
+    "Sur le dernier pli (août 2024), premier jour : le 1er août."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0235",
+   "metadata": {},
+   "source": [
+    "# TODO : ajuster SARIMAX sur les 3 dernières semaines avant le 1er août 2024 ; plot_diagnostics ; AIC ; prévision des 24 h du 1er août avec intervalle de confiance (get_forecast(...).conf_int())"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0236",
+   "metadata": {},
+   "source": [
+    "## Partie C — LSTM et réseau convolutif 1D (55 min)\n",
+    "Fenêtre de 168 h en entrée (7 variables : consommation, température, heure et jour de semaine en sinus et cosinus, jour férié), **plus les 24 h de covariables connues à l'avance** (température prévue et calendrier du lendemain), concaténées avant la tête de prédiction. Entraînement sur les **trois dernières années** avant chaque pli ; la normalisation utilise les statistiques du train du pli seulement. GPU recommandé ; sur CPU, comptez une dizaine de minutes pour l'ensemble."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0237",
+   "metadata": {},
+   "source": [
+    "import torch, torch.nn as nn\n",
+    "from torch.utils.data import DataLoader, TensorDataset\n",
+    "torch.manual_seed(0); device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n",
+    "W, ANNEES_TRAIN = 168, 3\n",
+    "# TODO : construire la matrice de variables (T, n) en float32 : consommation, température, et le calendrier encodé comme vous l'entendez (sinus/cosinus de l'heure et du jour, jour férié...)\n",
+    "# TODO : fenêtrage : pour chaque début s du train, l'entrée passée (W pas), les covariables connues des H heures suivantes (tout sauf la consommation), la cible (H consommations)\n",
+    "#        Attention : n'utiliser que des fenêtres entièrement contenues dans le train du pli, et limiter aux ANNEES_TRAIN dernières années pour le temps de calcul\n",
+    "# TODO : deux modèles de familles différentes, à vous de choisir tailles et profondeur :\n",
+    "#        - un réseau récurrent (nn.LSTM ou nn.GRU, batch_first=True) qui résume la fenêtre passée, puis une tête qui combine ce résumé avec les covariables du lendemain et produit les H valeurs d'un coup\n",
+    "#        - un réseau convolutif 1D (nn.Conv1d attend (batch, canaux, temps) : transposer) avec un pooling global, même tête\n",
+    "# TODO : une fonction predict(tr, jours) pour evaluate_method : normaliser avec les statistiques du train du pli, entraîner (Adam, L1Loss, clipping du gradient : la boîte à outils du cours), prédire chaque journée à partir des W heures qui la précèdent et de ses covariables, dénormaliser\n",
+    "# TODO : ajouter les deux réseaux à `scores` et afficher leur nombre de paramètres"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0238",
+   "metadata": {},
+   "source": [
+    "### Tableau final, figure et erreur jour par jour\n",
+    "Le tableau est **le** résultat : baselines en première ligne, toutes les méthodes sur les mêmes 504 heures. Puis l'erreur par jour : où les réseaux gagnent-ils ? Regardez le 1er mai (férié) et le 8 mai."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0239",
+   "metadata": {},
+   "source": [
+    "# TODO : tableau trié par MAE ; MAE par jour (21 jours) pour la naïve 168 h, SARIMAX, LSTM, CNN-1D en barres ; figure du 1er mai 2024 (réel, naïve 168 h, SARIMAX, LSTM)"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0240",
+   "metadata": {},
+   "source": [
+    "## Conclusion à rédiger (3 phrases)\n",
+    "Les réseaux apportent-ils quelque chose sur ces trois plis ? Où exactement (jours ordinaires, jours fériés, changements de température) ? Que recommanderiez-vous aux acheteurs d'énergie à ce stade (coût, explicabilité, intervalles) ?\n",
+    "\n",
+    "## Pour le projet\n",
+    "1. Copiez ce notebook dans votre dépôt et passez `MOIS_TP` aux douze mois : c'est le tableau attendu à la soutenance, les baselines en première ligne.\n",
+    "2. Les baselines et le SARIMAX que vous venez de chiffrer sont ce que vous déploierez sur Hugging Face à la journée 4 ; le LSTM et le CNN-1D sont vos deux premiers réseaux, à suivre dans MLflow à partir de la journée 5.\n",
+    "3. Pistes : plus d'historique ou moins, un perceptron sur fenêtre comme troisième famille, la température des huit villes plutôt que la moyenne, les vacances scolaires, les lendemains de jour férié, la pondération des années récentes (2022-2023 a changé le niveau de la série)."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0241",
+   "metadata": {},
+   "source": [
+    "---\n",
+    "\n",
+    "# Pour ceux qui finissent en avance (2 h de contenu supplémentaire)\n",
+    "\n",
+    "Quatre parties indépendantes, dans l'ordre que vous voulez. Elles réutilisent tout ce qui précède (`folds`, `PREDS`, `scores`, `LSTMForecaster`, `make_windows`). Rien n'est à rendre ; le corrigé est distribué en fin de TP et vous pouvez les terminer chez vous. Les parties D et E ne demandent aucun entraînement ; F et G entraînent de petits réseaux avec un budget réduit (quelques minutes sur CPU)."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0242",
+   "metadata": {},
+   "source": [
+    "## Partie D — Analyse d'erreurs : où et quand se trompe-t-on ? (25 min)\n",
+    "\n",
+    "Une MAE moyenne cache tout. Avant d'améliorer un modèle, on regarde **où** il se trompe : à quelle heure, sur quel pli, sur quel type de jour. C'est la première question que le jury vous posera en soutenance.\n",
+    "\n",
+    "À partir de `PREDS` (les prévisions de chaque méthode, 21 jours de 24 heures) : l'erreur moyenne par heure de la journée, par pli, les jours fériés contre les jours ordinaires, et les cinq pires jours du LSTM."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0243",
+   "metadata": {},
+   "source": [
+    "noms = [\"même heure la veille\", \"SARIMAX + température\", \"LSTM\", \"CNN-1D\"]\n",
+    "reel = None   # TODO : tableau (21, 24) des consommations réelles des 21 jours prévus\n",
+    "err = None    # TODO : dictionnaire nom -> erreur absolue (21, 24) à partir de PREDS\n",
+    "assert reel.shape == (21, 24)\n",
+    "# TODO 1 : MAE par heure de la journée (une courbe par méthode)\n",
+    "# TODO 2 : MAE par pli (janvier, mai, août), en tableau\n",
+    "# TODO 3 : MAE des jours fériés contre les jours ordinaires (colonne jour_ferie)\n",
+    "# TODO 4 : les cinq pires jours du LSTM, avec l'erreur de la veille ce jour-là"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0244",
+   "metadata": {},
+   "source": [
+    "**À rédiger (3 lignes)** : à quelles heures le LSTM se trompe-t-il le plus ? Sur quel pli ? Les jours fériés lui coûtent-ils encore cher, et combien coûtent-ils à « la veille » ?"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0245",
+   "metadata": {},
+   "source": [
+    "## Partie E — Les douze plis du protocole du projet, pour les baselines (15 min)\n",
+    "\n",
+    "Le TP n'utilise que trois plis (janvier, mai, août). Le projet en demande **douze**, soit 2 016 heures. Pour les baselines, cela ne coûte rien : recalculez-les sur les douze plis et comparez. Les trois plis du TP étaient-ils représentatifs ? Quel mois est le plus difficile ?"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0246",
+   "metadata": {},
+   "source": [
+    "folds12 = None      # TODO : les douze plis de 2024 avec la fonction plis\n",
+    "def scores_sur(plis_, predict_fn):\n",
+    "    # TODO : comme evaluate_method, mais sur la liste de plis passée en argument ; renvoie metrics(...)\n",
+    "    return None\n",
+    "# TODO : tableau MAE sur 3 plis contre 12 plis pour les trois baselines\n",
+    "assert sum(len(te) for _, jours in folds12 for te in jours) == 2016\n",
+    "# TODO : MAE de « même heure la veille » mois par mois, en barres ; mois le plus difficile ?"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0247",
+   "metadata": {},
+   "source": [
+    "## Partie F — Ablation : que valent les covariables du lendemain ? (30 min)\n",
+    "\n",
+    "Le LSTM reçoit deux choses : la semaine passée (168 h × 7 variables) et les **covariables connues du lendemain** (température prévue, heure, jour de semaine, jour férié). Laquelle fait gagner ? Une ablation répond : on retire un ingrédient et on mesure.\n",
+    "\n",
+    "Entraînez deux LSTM identiques sur le pli de **mai** (celui du 1er mai), avec le même budget réduit (un an d'entraînement) : l'un complet, l'autre qui ne voit pas les covariables du lendemain (on les remplace par des zéros). Comparez jour par jour."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0248",
+   "metadata": {},
+   "source": [
+    "def mae_par_jour(predict_fn, k):\n",
+    "    # TODO : MAE de chacune des 7 journées du pli k (0 = janvier, 1 = mai, 2 = août)\n",
+    "    return None\n",
+    "\n",
+    "class LSTMSansFutur(LSTMForecaster):\n",
+    "    def forward(self, xp, xf):\n",
+    "        return None   # TODO : appeler le forward du parent en remplaçant xf par des zéros de même forme\n",
+    "\n",
+    "UN_AN = 24 * 365\n",
+    "# TODO : entraîner les deux réseaux sur le pli de mai (dl_factory(..., epochs=6, max_windows=UN_AN)), même graine\n",
+    "avec, sans = None, None\n",
+    "assert len(avec) == 7 and len(sans) == 7\n",
+    "# TODO : barres jour par jour ; MAE moyenne ; que se passe-t-il le 1er mai ?"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0249",
+   "metadata": {},
+   "source": [
+    "**À rédiger (2 lignes)** : d'où vient l'avantage des réseaux sur SARIMA dans le tableau final : de l'architecture récurrente, ou des informations qu'on leur donne ?"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0250",
+   "metadata": {},
+   "source": [
+    "## Partie G — Recherche d'hyperparamètres : au hasard, puis bayésienne (50 min)\n",
+    "\n",
+    "Le LSTM du TP a été réglé à la main : learning rate 0,001, état caché 64, dropout 0,1. Sont-ce de bons choix ? On applique la méthode du rappel de ce matin :\n",
+    "\n",
+    "1. **un jeu de validation qui respecte le temps** : sur le pli d'août, on met de côté les sept derniers jours de juillet. On s'entraîne sur ce qui précède, on compare les réglages sur ces sept jours, et on ne touche au test (les sept premiers jours d'août) qu'une seule fois, à la fin ;\n",
+    "2. **une recherche au hasard** : six réglages tirés au sort (learning rate en échelle log, taille de l'état caché, dropout) ;\n",
+    "3. **une recherche bayésienne** avec Optuna (`pip install optuna`), huit essais ;\n",
+    "4. **le verdict sur le test**, avec le même budget pour le réglage par défaut et pour le meilleur réglage trouvé.\n",
+    "\n",
+    "Le budget est volontairement réduit (six mois de fenêtres, trois epochs par essai) pour tenir sur CPU : les MAE sont donc plus hautes que dans le tableau final. Sur GPU, augmentez `max_windows` et `epochs`."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0251",
+   "metadata": {},
+   "source": [
+    "tr_aout, jours_test = folds[2]\n",
+    "tr_fit = None        # TODO : le train d'août sans ses 7 derniers jours\n",
+    "jours_val = None     # TODO : ces 7 derniers jours, en 7 journées de 24 h (np.split)\n",
+    "\n",
+    "def entrainer_et_valider(hp, tr, jours, epochs=3, max_windows=24 * 180, seed=0):\n",
+    "    # TODO : reprendre la boucle de dl_factory avec hp[\"lr\"], hp[\"hidden\"], hp[\"dropout\"] ; renvoyer la MAE (MW) sur `jours`\n",
+    "    return None\n",
+    "\n",
+    "DEFAUT = {\"lr\": 1e-3, \"hidden\": 64, \"dropout\": 0.1}\n",
+    "essais = []          # TODO : le réglage par défaut, puis six réglages tirés au hasard (lr en échelle log entre 1e-4 et 1e-2, hidden parmi 32/64/128, dropout entre 0 et 0,4)\n",
+    "assert len(essais) == 7 and all(\"MAE validation (MW)\" in e for e in essais)"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0252",
+   "metadata": {},
+   "source": [
+    "### G2 — La même recherche, guidée par les essais précédents (Optuna)\n",
+    "Une fonction objectif qui reçoit un essai, propose un réglage, appelle `entrainer_et_valider` et renvoie la MAE de validation. Huit essais : les premiers sont tirés au hasard, les suivants sont choisis d'après les résultats."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0253",
+   "metadata": {},
+   "source": [
+    "import optuna\n",
+    "def objective(trial):\n",
+    "    hp = None    # TODO : trial.suggest_float(\"lr\", 1e-4, 1e-2, log=True), suggest_categorical(\"hidden\", [32, 64, 128]), suggest_float(\"dropout\", 0.0, 0.4)\n",
+    "    return None  # TODO : la MAE de validation de ce réglage\n",
+    "study = None     # TODO : optuna.create_study(direction=\"minimize\") puis optimize(objective, n_trials=8) ; ajouter les essais à `essais`\n",
+    "tableau = None   # TODO : tous les essais triés par MAE de validation ; `meilleur` = le réglage de la première ligne\n",
+    "assert tableau is not None and len(tableau) >= 7\n",
+    "# TODO : nuage de points MAE de validation en fonction du learning rate (axe log), une couleur par méthode"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0254",
+   "metadata": {},
+   "source": [
+    "### G3 — Le verdict sur le test, une seule fois\n",
+    "On ré-entraîne le réglage par défaut et le meilleur réglage sur tout le train d'août (validation comprise), avec le même budget, et on mesure sur les sept premiers jours d'août. Le gain mesuré sur la validation se retrouve-t-il sur le test ? Ne soyez pas surpris s'il fond, ou s'il s'inverse : c'est le résultat le plus instructif de cette partie."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "id": "c0255",
+   "metadata": {},
+   "source": [
+    "# TODO : entraîner_et_valider(DEFAUT, tr_aout, jours_test) et entraîner_et_valider(meilleur, tr_aout, jours_test) : même budget\n",
+    "# TODO : tableau validation / test pour les deux réglages ; le gain de la validation se retrouve-t-il sur le test ?\n",
+    "mae_defaut, mae_meilleur = None, None\n",
+    "assert mae_defaut is not None and mae_meilleur is not None"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0256",
+   "metadata": {},
+   "source": [
+    "**À rédiger (3 lignes)** : quel hyperparamètre compte le plus sur le nuage de points ? Le réglage par défaut du TP était-il raisonnable ? Pourquoi ne faut-il regarder le test qu'une seule fois ?\n",
+    "\n",
+    "**Pour le projet** : cette partie est le squelette de votre recherche d'hyperparamètres. À partir de J4, chaque appel à `entrainer_et_valider` deviendra un run MLflow (hyperparamètres en paramètres, MAE de validation en métrique)."
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "name": "python",
+   "version": "3.11"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
